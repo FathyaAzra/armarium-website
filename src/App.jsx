@@ -1,90 +1,75 @@
 import './App.css'
-import { useState } from "react";
+import {BrowserRouter, Routes, Route, NavLink} from "react-router-dom";
+
 import Home from './Home.jsx'
 import Members from './Members.jsx'
+import ArtistDetail from "./ArtistDetail";
 import Events from './Events.jsx'
 
 function App() {
-const [activePage, setActivePage] = useState("Home");
-
-  const pages = {
-    Home: <Home />,
-    Members: <Members />,
-    Events: <Events />,
-  };
 
   return (
-    <>
-      <section id="navbar">
-        <div className="title">
-          {/* logo */}
-          <h2>ARMARIUM</h2>
-        </div>
+    <BrowserRouter>
+      <>
+        <section id="navbar">
+          <div className="title">
+            {/* logo */}
+            <h2>ARMARIUM</h2>
+          </div>
 
-        <div className="navigation">
-          <button onClick={() => setActivePage("Home")}>
-            Home
-          </button>
+          <nav className="navigation">
+            <NavLink to="/">Home</NavLink>
+            <NavLink to="/members">Members</NavLink>
+            <NavLink to="/events">Events</NavLink>
+          </nav>
+        </section>
 
-          <button onClick={() => setActivePage("Members")}>
-            Members
-          </button>
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/members" element={<Members />} />
+            <Route path="/events" element={<Events />} />
+            <Route path="/artist/:id" element={<ArtistDetail />} />
+          </Routes>
+        </main>
 
-          <button onClick={() => setActivePage("Events")}>
-            Events
-          </button>
-        </div>
-      </section>
+        <section id="footer">
+          <div id="social">
+            <h2>ARMARIUM</h2>
+            <p>Our Social Media</p>
+            <ul>
+              <li>
+                <a href="/" target="_blank" rel="noreferrer">
+                  <svg className="button-icon" role="presentation" aria-hidden="true">
+                    <use href="/icons.svg#discord-icon"></use>
+                  </svg>
+                  Discord
+                </a>
+              </li>
 
-      <main>
-        {pages[activePage]}
-      </main>
+              <li>
+                <a href="https://x.com/LubangTupai" target="_blank" rel="noreferrer">
+                  <svg className="button-icon" role="presentation" aria-hidden="true">
+                    <use href="/icons.svg#x-icon"></use>
+                  </svg>
+                  X.com
+                </a>
+              </li>
 
-      <section id="footer">
-        <div id="social">
-          <h2>ARMARIUM</h2>
-          <p>Our Social Media</p>
-          <ul>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/LubangTupai" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="mailto:lubangtupai@gmail.com" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Email
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-    </>
+              <li>
+                <a href="mailto:lubangtupai@gmail.com">
+                  <svg className="button-icon" role="presentation" aria-hidden="true">
+                    <use href="/icons.svg#bluesky-icon"></use>
+                  </svg>
+                  Email
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+      </>
+    </BrowserRouter>
   )
 }
 

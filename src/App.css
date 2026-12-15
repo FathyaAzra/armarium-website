@@ -17,6 +17,10 @@
   }
 }
 
+.title{
+  font-family: 'Caesar Dressing', cursive
+}
+
 .hero {
   position: relative;
 
@@ -181,4 +185,50 @@
     right: 0;
     border-right-color: var(--border);
   }
+}
+
+
+.artist-cards ul {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(200px, 1fr)
+  );
+  gap: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.artist-cards .card {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  transition: transform 0.2s ease;
+}
+
+.artist-cards .card:hover {
+  transform: translateY(-5px);
+}
+
+.artist-cards .card a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  padding: 12px;
+}
+
+.artist-cards .card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.artist-cards .card h3 {
+  margin: 12px 0 6px;
+}
+
+.artist-cards .card p {
+  font-size: 14px;
+  line-height: 1.5;
 }
