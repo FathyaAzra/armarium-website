@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import './App.css'
 import {BrowserRouter, Routes, Route, NavLink} from "react-router-dom";
 
@@ -7,13 +8,27 @@ import ArtistDetail from "./ArtistDetail";
 import Events from './Events.jsx'
 
 function App() {
+  const [theme, setTheme] = useState(
+    localStorage.getItem("theme") || "system"
+  );
+
+  useEffect(() => {
+    const root = document.documentElement;
+
+    if (theme === "system") {
+      root.removeAttribute("data-theme");
+    } else {
+      root.setAttribute("data-theme", theme);
+    }
+
+    localStorage.setItem("theme", theme);
+  }, [theme]);
 
   return (
     <BrowserRouter>
       <>
         <section id="navbar">
           <div className="title">
-            {/* logo */}
             <h2>ARMARIUM</h2>
           </div>
 
@@ -21,6 +36,16 @@ function App() {
             <NavLink to="/">Home</NavLink>
             <NavLink to="/members">Members</NavLink>
             <NavLink to="/events">Events</NavLink>
+
+            <button
+              className="theme-toggle"
+              onClick={() =>
+                setTheme(theme === "dark" ? "light" : "dark")
+              }
+              aria-label="Toggle theme"
+            >
+              {theme === "dark" ? "☀️" : "🌙"}
+            </button>
           </nav>
         </section>
 
@@ -35,8 +60,7 @@ function App() {
 
         <section id="footer">
           <div id="social">
-            <h2>ARMARIUM</h2>
-            <p>Our Social Media</p>
+            <p>Contact us</p>
             <ul>
               <li>
                 <a href="/" target="_blank" rel="noreferrer">
